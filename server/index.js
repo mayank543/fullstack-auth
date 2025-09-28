@@ -14,22 +14,26 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: "*",
+    origin: "http://localhost:3000",
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
 app.use("/auth", authRoutes);
 
-// app.get("/", (req, res) => {
-//   res.json({ message: " API running" });
-// });
+app.get("/", (req, res) => {
+  res.json({ message: " API running" });
+});
 
 const PORT = process.env.PORT || 5000;
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
-    app.listen(PORT, () => console.log(`server running on ${PORT} `));
+    app.listen(PORT, "127.0.0.1", () =>
+      console.log(`server running on ${PORT}`)
+    );
   })
   .catch((err) => {
     console.log(err);

@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -23,7 +24,7 @@ app.use(
 
 app.use("/auth", authRoutes);
 
-app.get("/", (req, res) => {
+app.get("/", requireAuth, (req, res) => {
   res.json({ message: " API running" });
 });
 

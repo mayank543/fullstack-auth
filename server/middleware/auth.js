@@ -6,7 +6,7 @@ export function requireAuth(req, res, next) {
     if (!token) return res.status(401).json({ error: "Authentication failed" });
 
     const decoded = verifyToken(token);
-    req.userId = decode.id;
+    req.userId = decoded.id;
     next();
   } catch (err) {
     return res.status(401).json({ error: "invalid token" });

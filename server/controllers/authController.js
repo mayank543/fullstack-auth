@@ -7,9 +7,9 @@ function sendToken(res, user) {
   const token = createToken(user._id);
 
   res.cookie("token", token, {
-    httpsOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
   return res.json({
